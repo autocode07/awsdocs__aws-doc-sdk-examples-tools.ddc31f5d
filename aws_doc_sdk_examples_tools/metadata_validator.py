@@ -100,7 +100,7 @@ class BlockContent(Validator):
         return value in self.block_names
 
 
-class StringExtension(String):
+class StringExtension():
     """Validate that strings don't contain non-entity AWS usage."""
 
     def __init__(self, *args, **kwargs):
