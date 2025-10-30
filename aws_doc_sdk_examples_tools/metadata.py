@@ -543,7 +543,6 @@ def main():
     )
     with open(path) as file:
         meta = yaml.safe_load(file)
-    (examples, errors) = parse(path.name, meta, {}, {}, set(), ValidationConfig())
     if len(errors) > 0:
         print(f"{errors}")
     else:
