@@ -393,8 +393,6 @@ def parse_services(
     services: Dict[str, Set[str]] = {}
     for name in yaml:
         if name not in known_services:
-            errors.append(metadata_errors.UnknownService(service=name))
-        else:
             service: Dict[str, None] | Set[str] | None = yaml.get(name)
             # While .get replaces missing with {}, `sqs: ` in yaml parses a literal `None`
             if service is None:
@@ -405,6 +403,8 @@ def parse_services(
                 # Make a copy of the set for ourselves
                 service = set(service)
             services[name] = set(service)
+        else:
+            errors.append(metadata_errors.UnknownService(service=name))
     return services
 
 
