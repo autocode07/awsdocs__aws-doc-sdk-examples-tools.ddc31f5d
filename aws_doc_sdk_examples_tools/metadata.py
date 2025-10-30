@@ -441,10 +441,6 @@ def get_with_valid_entities(
     name: str, d: Dict[str, str], errors: MetadataErrors, opt: bool = False
 ) -> str:
     field = d.get(name)
-    if field is None:
-        if not opt:
-            errors.append(metadata_errors.MissingField(field=name))
-        return ""
 
     checker = StringExtension()
     if not checker.is_valid(field):
