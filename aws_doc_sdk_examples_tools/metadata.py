@@ -437,24 +437,28 @@ def get_doc_filenames(example_id: str, example: Example) -> Optional[DocFilename
         return None
 
 
-def get_with_valid_entities(
-    name: str, d: Dict[str, str], errors: MetadataErrors, opt: bool = False
-) -> str:
-    field = d.get(name)
-    if field is None:
-        if not opt:
+def get_with_valid_entities(name: str, d: Dict[str, str], errors:
+    MetadataErrors, opt: bool=False) ->str:
+    """TODO: Implement this function"""
+    value = d.get(name)
+    
+    # Handle missing field
+    if value is None:
+        if not opt:  # Required field is missing
             errors.append(metadata_errors.MissingField(field=name))
         return ""
-
-    checker = StringExtension()
-    if not checker.is_valid(field):
-        errors.append(
-            metadata_errors.AwsNotEntity(
-                field=name, value=field, check_err=checker.get_name()
-            )
-        )
-        return ""
-    return field
+    
+    # Convert to string if not already
+    value = str(value)
+    
+    # Check for invalid entities (entities starting with & but not in ALLOWED list)
+    import re
+    entities = re.findall(r'&[^;]+;', value)
+    for entity in entities:
+        if entity not in ALLOWED:
+            errors.append(metadata_errors.FieldError(field=name, value=entity))
+    
+    return value
 
 
 def check_id_format(
